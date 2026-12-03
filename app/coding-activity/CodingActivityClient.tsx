@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Link from "next/link";
 import {
-    ArrowLeft,
     BarChart2,
     Bot,
     CalendarDays,
     Clock,
     Code2,
-    ExternalLink,
     Flame,
     Layers,
     Monitor,
@@ -70,7 +68,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
     css: "#663399", scss: "#c6538c", json: "#cbcb41", markdown: "#083fa1", yaml: "#cb171e", sql: "#e38c00",
     bash: "#89e051", shell: "#89e051", vue: "#41b883", svelte: "#ff3e00", prisma: "#0c344b",
 };
-const PALETTE = ["#2563eb", "#8b5cf6", "#ec4899", "#06b6d4", "#f59e0b", "#10b981", "#ef4444", "#84cc16"];
+const PALETTE = ["#ffb4a9", "#e5484d", "#f2c94c", "#8fbfa8", "#7fa7c9", "#c9b8b4", "#b3332c", "#f4efec"];
 
 function colorFor(dim: string, name: string, i: number) {
     if (dim === "languages" && LANGUAGE_COLORS[name.toLowerCase()]) return LANGUAGE_COLORS[name.toLowerCase()];
@@ -115,7 +113,7 @@ function Card({ icon: Icon, title, subtitle, children, className = "", delay = 0
     delay?: number;
 }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay }}
@@ -131,13 +129,13 @@ function Card({ icon: Icon, title, subtitle, children, className = "", delay = 0
                 </div>
             </div>
             {children}
-        </motion.div>
+        </m.div>
     );
 }
 
 function Tile({ icon: Icon, label, value, note, delay }: { icon: React.ElementType; label: string; value: string; note?: string; delay: number }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay }}
@@ -149,7 +147,7 @@ function Tile({ icon: Icon, label, value, note, delay }: { icon: React.ElementTy
             </div>
             <div className="text-2xl md:text-3xl font-bold font-heading mt-2 tracking-tight">{value}</div>
             {note && <div className="text-xs text-muted-foreground mt-1">{note}</div>}
-        </motion.div>
+        </m.div>
     );
 }
 
@@ -174,7 +172,7 @@ function Bars({ items, dim, limit = 6 }: { items: Item[]; dim: string; limit?: n
                             </span>
                         </div>
                         <div className="h-1.5 rounded-full bg-muted mt-1.5 overflow-hidden">
-                            <motion.div
+                            <m.div
                                 initial={{ width: 0 }}
                                 animate={{ width: `${Math.max(pct, 1.5)}%` }}
                                 transition={{ duration: 0.8, delay: 0.1 + i * 0.05 }}
@@ -255,7 +253,7 @@ function DailyBars({ days, start, end }: { days: Day[]; start: string; end: stri
             <div className="flex items-end gap-[3px] h-40">
                 {buckets.map((b, i) => (
                     <div key={b.date} className="flex-1 h-full flex items-end" title={`${b.label} · ${fmt(b.total_seconds)}`}>
-                        <motion.div
+                        <m.div
                             initial={{ height: 0 }}
                             animate={{ height: `${(b.total_seconds / max) * 100}%` }}
                             transition={{ duration: 0.6, delay: Math.min(i * 0.01, 0.4) }}
@@ -324,34 +322,10 @@ export default function CodingActivityClient() {
     const lines = ai ? ai.ai_lines + ai.human_lines : 0;
 
     return (
-        <main className="min-h-screen bg-background pb-24">
-            {/* Background */}
-            <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none -z-10" />
-            <div className="fixed top-1/4 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
-            <div className="fixed bottom-1/4 right-0 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
-            {/* Sticky header */}
-            <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-                <div className="container max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-                    <Link href="/#skills" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                        <ArrowLeft size={16} />
-                        Back
-                    </Link>
-                    <a
-                        href={`${WAQT_URL}/profile/`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline transition-colors"
-                    >
-                        Open on Waqt
-                        <ExternalLink size={13} />
-                    </a>
-                </div>
-            </header>
-
+        <div className="min-h-screen pb-24">
             <div className="container max-w-7xl mx-auto px-6 pt-16">
                 {/* Hero */}
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center mb-10">
+                <m.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center mb-10">
                     <div className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 mb-5">
                         <span className="relative flex h-2 w-2">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60" />
@@ -359,14 +333,14 @@ export default function CodingActivityClient() {
                         </span>
                         Live from Waqt
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-bold font-heading mb-4 tracking-tight">
-                        My Coding <span className="gradient-text">Activity</span>
+                    <h1 className="mb-4 text-[clamp(40px,5vw,64px)] leading-[1.04] font-light tracking-[-.035em]">
+                        My coding <strong className="font-semibold">activity</strong>
                     </h1>
                     <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                         How I spend my coding hours, tracked automatically across every editor by{" "}
                         <Link href="/projects/waqt" className="text-primary hover:underline">Waqt</Link>, the free, open-source time tracker I built.
                     </p>
-                </motion.div>
+                </m.div>
 
                 {/* Range switcher */}
                 <div className="flex justify-center mb-8">
@@ -481,7 +455,7 @@ export default function CodingActivityClient() {
                 </div>
 
                 {/* Footer note */}
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="text-center mt-16 text-sm text-muted-foreground">
+                <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="text-center mt-16 text-sm text-muted-foreground">
                     Stats are pulled live from{" "}
                     <a href={`${WAQT_URL}/profile/`} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                         {WAQT_URL.replace(/^https?:\/\//, "")}
@@ -491,8 +465,8 @@ export default function CodingActivityClient() {
                         Waqt
                     </a>
                     , my open-source coding time tracker.
-                </motion.div>
+                </m.div>
             </div>
-        </main>
+        </div>
     );
 }

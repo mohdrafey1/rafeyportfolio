@@ -22,3 +22,7 @@ export const socials: Social[] = [
         icon: "Phone",
     },
 ];
+
+/** Résumé, opened from the header and the hero. */
+export const resumeUrl =
+    "https://drive.google.com/file/d/1t43-NME0oC2FmJjV1yN04loEa2dlwvy7/view?usp=sharing";

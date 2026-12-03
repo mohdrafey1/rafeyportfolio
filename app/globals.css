@@ -1,169 +1,366 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Crimson Tile: one dark theme. Token names match the old theme so
+   every page picks the palette up through the same utilities.
+   ------------------------------------------------------------------ */
 @theme {
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-outfit);
+    --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+    --color-background: #0e0c0c;
+    --color-foreground: #f4efec;
+    --color-card: #151212;
+    --color-muted: #1c1717;
+    --color-muted-foreground: #a39b98;
+    --color-soft: #cfc6c3;
+    --color-border: #262020;
+    --color-line: #221d1c;
+    --color-input: #1c1717;
+    --color-primary: #ffb4a9;
+    --color-primary-foreground: #1a0b0a;
+    --color-secondary: #1c1717;
+    --color-secondary-foreground: #f4efec;
+    --color-accent: #1c1717;
+    --color-accent-foreground: #f4efec;
+    --color-crimson: #b3332c;
+    --color-ink: #1a0b0a;
 
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
-  --color-border: var(--border);
-  --color-card: var(--card);
-  --color-input: var(--input);
+    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-quint: cubic-bezier(0.64, 0, 0.78, 0);
 }
 
 :root {
-  /* Dark mode by default */
-  --background: #0a0a0a;
-  --foreground: #ededed;
-
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-
-  --secondary: #1f1f1f;
-  --secondary-foreground: #e5e5e5;
-
-  --muted: #262626;
-  --muted-foreground: #a3a3a3;
-
-  --accent: #27272a;
-  --accent-foreground: #fafafa;
-
-  --border: #27272a;
-  --card: #171717;
-  --input: #27272a;
-
-  --radius: 0.5rem;
-
-  /* Gradient colors */
-  --gradient-from: #2563eb;
-  --gradient-to: #8b5cf6;
-  --gradient-accent: #ec4899;
+    color-scheme: dark;
+    /* Second chart colour on /coding-activity. */
+    --gradient-to: #e5484d;
+    /* Height of the floating header, for anchor jumps. */
+    --header-h: 94px;
 }
 
-.light {
-  --background: #ffffff;
-  --foreground: #0f172a;
-
-  --primary: #2563eb;
-  --primary-foreground: #ffffff;
-
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
-
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-
-  --border: #e2e8f0;
-  --card: #ffffff;
-  --input: #e2e8f0;
-
-  /* Gradient colors for light mode */
-  --gradient-from: #2563eb;
-  --gradient-to: #8b5cf6;
-  --gradient-accent: #ec4899;
+html {
+    background: var(--color-background);
+    scroll-padding-top: var(--header-h);
 }
 
-/* Smooth theme transitions */
-html.theme-transitioning,
-html.theme-transitioning *,
-html.theme-transitioning *:before,
-html.theme-transitioning *:after {
-  transition: background-color 300ms ease-in-out,
-    border-color 300ms ease-in-out,
-    color 300ms ease-in-out !important;
-  transition-delay: 0 !important;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
+::selection {
+    background: #b3332c;
+    color: #fff;
 }
 
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+    background: #3a3331;
+    border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #5a4a47;
+}
+
+/* ------------------------------------------------------------------
+   The crimson tile wall
+   ------------------------------------------------------------------ */
+.wall,
+.wall-sm {
+    background-color: #4a0d0b;
+    background-position: 0 0, 0 0, 0 3px, 0 0;
+}
+.wall {
+    background-image: linear-gradient(rgba(14, 6, 6, 0.62) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(14, 6, 6, 0.62) 2px, transparent 2px),
+        linear-gradient(rgba(255, 170, 160, 0.08) 1px, transparent 1px),
+        radial-gradient(120% 100% at 78% 0%, #b3332c 0%, #701712 42%, #2b0907 100%);
+    background-size: 72px 72px, 72px 72px, 72px 72px, 100% 100%;
+}
+.wall-sm {
+    background-image: linear-gradient(rgba(14, 6, 6, 0.6) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(14, 6, 6, 0.6) 2px, transparent 2px),
+        linear-gradient(rgba(255, 170, 160, 0.08) 1px, transparent 1px),
+        radial-gradient(130% 110% at 70% 0%, #a52c26 0%, #641410 50%, #2a0807 100%);
+    background-size: 44px 44px, 44px 44px, 44px 44px, 100% 100%;
+}
+
+/* ------------------------------------------------------------------
+   Small shared pieces
+   ------------------------------------------------------------------ */
+@layer components {
+    .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--color-muted-foreground);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 52px;
+        padding: 0 24px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: transform 200ms var(--ease-out-quint), background-color 200ms ease,
+            border-color 200ms ease, color 200ms ease;
+    }
+    .btn:active {
+        transform: scale(0.98);
+    }
+    .btn-primary {
+        background: #f4efec;
+        color: var(--color-ink);
+    }
+    .btn-primary:hover {
+        background: #ffffff;
+        color: var(--color-ink);
+    }
+    .btn-ghost {
+        border: 1px solid #3a3331;
+        color: var(--color-foreground);
+    }
+    .btn-ghost:hover {
+        border-color: #5a4a47;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--color-foreground);
+    }
+    .btn-sm {
+        height: 44px;
+        padding: 0 18px;
+        font-size: 14px;
+    }
+
+    .chip {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.4;
+        padding: 5px 9px;
+        border: 1px solid #3a3331;
+        border-radius: 6px;
+        color: var(--color-soft);
+    }
+    .chip-accent {
+        border-color: #5a2420;
+        color: var(--color-primary);
+    }
+
+    /* Arrow that nudges on hover of its group. */
+    .nudge {
+        transition: transform 300ms var(--ease-out-quint);
+    }
+    .group:hover .nudge,
+    .group:focus-visible .nudge {
+        transform: translate(2px, -2px);
+    }
+}
+
+/* ------------------------------------------------------------------
+   Motion. Kept to opacity and transform; everything below collapses
+   for people who ask for reduced motion.
+   ------------------------------------------------------------------ */
+
+/* First-paint entrance for the hero. CSS, so it runs before hydration.
+   --rise-from is the starting opacity: 0 normally, 1 behind the intro so
+   the hero's text and photo are painted (and count for LCP) from the start
+   and only slide into place as the intro lifts. Only the variable and the
+   delay change between states, never the animation name, so switching
+   <html> from .intro-play to .intro-done never restarts anything. */
+@keyframes rise {
+    from {
+        opacity: var(--rise-from, 0);
+        transform: translate3d(0, 18px, 0);
+    }
+}
+@keyframes settle {
+    from {
+        transform: scale(1.06);
+    }
+}
+.rise {
+    animation: rise 450ms var(--ease-out-quint) both;
+    animation-delay: var(--d, 0ms);
+}
+.settle {
+    animation: settle 700ms var(--ease-out-quint) both;
+    animation-delay: var(--d, 0ms);
+}
+/* The hero headline is usually the largest thing on a phone screen (the
+   LCP element). Chrome ignores opacity 0 elements for LCP, so it starts
+   at 0.1, never 0. */
+.rise-lcp {
+    --rise-from: 0.1;
+}
+.intro-play {
+    --rise-from: 1;
+}
+.intro-play .rise {
+    animation-delay: calc(var(--intro-ms) + var(--d, 0ms));
+}
+.intro-play .settle {
+    animation-delay: calc(var(--intro-ms) - 120ms + var(--d, 0ms));
+}
+
+/* Phone menu opening. */
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -6px, 0);
+    }
+}
+.menu-in {
+    animation: menu-in 240ms var(--ease-out-quint);
+}
+
+/* ------------------------------------------------------------------
+   Intro loader: a 3 x 3 tile grid lights up corner to corner, the
+   middle tile becomes the monogram, then the whole thing lifts away.
+   About 0.8 s in all, once per session, only when the inline script in
+   <head> adds .intro-play to <html>. No JS, or reduced motion: never
+   shown. The page is fully rendered underneath the whole time.
+   ------------------------------------------------------------------ */
+:root {
+    --intro-ms: 560ms;
+}
+.intro {
+    display: none;
+}
+.intro-play .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--color-background);
+    /* Never blocks input: clicks and keys reach the page underneath. */
+    pointer-events: none;
+    animation: intro-out 260ms var(--ease-in-quint) var(--intro-ms) forwards;
+}
+.intro-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    animation: intro-stage-out 260ms var(--ease-in-quint) var(--intro-ms) forwards;
+}
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 18px);
+    gap: 4px;
+}
+.intro-tile {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: #2a1514;
+    animation: tile-on 300ms var(--ease-out-quint) both;
+    animation-delay: calc(var(--i) * 45ms + 40ms);
+}
+.intro-tile[data-center] {
+    animation-name: tile-center;
+}
+.intro-mark {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-muted-foreground);
+    animation: intro-mark-in 360ms var(--ease-out-quint) 180ms both;
+}
+.intro-bar {
+    width: 66px;
+    height: 1px;
+    background: #2a2322;
+    overflow: hidden;
+}
+.intro-bar::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--color-primary);
+    transform-origin: left;
+    animation: intro-bar 480ms var(--ease-out-quint) 40ms both;
+}
+@keyframes tile-on {
+    from {
+        transform: scale(0.4);
+        background: #2a1514;
+    }
+    to {
+        transform: scale(1);
+        background: #8e2620;
+    }
+}
+@keyframes tile-center {
+    from {
+        transform: scale(0.4);
+        background: #2a1514;
+    }
+    to {
+        transform: scale(1);
+        background: #f4efec;
+    }
+}
+@keyframes intro-mark-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 6px, 0);
+    }
+}
+@keyframes intro-bar {
+    from {
+        transform: scaleX(0);
+    }
+}
+@keyframes intro-stage-out {
+    to {
+        transform: scale(1.12);
+        opacity: 0;
+    }
+}
+@keyframes intro-out {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--primary);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--gradient-to);
-}
-
-/* Utility classes */
-.gradient-text {
-  background: linear-gradient(135deg,
-      var(--gradient-from) 0%,
-      var(--gradient-to) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-border {
-  position: relative;
-  border: 2px solid transparent;
-  background: linear-gradient(var(--background), var(--background)) padding-box,
-    linear-gradient(135deg, var(--gradient-from), var(--gradient-to)) border-box;
-}
-
-.glow {
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
-}
-
-.glow-hover:hover {
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
-  transition: box-shadow 0.3s ease;
+    .intro-play .intro {
+        display: none;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

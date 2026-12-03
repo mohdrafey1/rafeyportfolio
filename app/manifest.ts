@@ -2,13 +2,13 @@ import { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: "Mohd Rafey - Full Stack Developer",
+        name: "Mohd Rafey · Software Engineer",
         short_name: "Mohd Rafey",
-        description: "Portfolio of a creative full stack developer.",
+        description: "Portfolio of Mohd Rafey, Software Engineer at Ethara AI and founder of StudentSenior.",
         start_url: "/",
         display: "standalone",
-        background_color: "#030014",
-        theme_color: "#7042f8",
+        background_color: "#0e0c0c",
+        theme_color: "#0e0c0c",
         icons: [
             {
                 src: "/favicon.ico",

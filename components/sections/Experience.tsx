@@ -1,114 +1,84 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { experience } from "@/data/experience";
-import { Briefcase } from "lucide-react";
+import { education } from "@/data/education";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const typeStyles: Record<string, string> = {
-    "Full-time":
-        "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
-    Founder:
-        "bg-purple-500/15 text-purple-400 border border-purple-500/30",
-    Internship:
-        "bg-blue-500/15 text-blue-400 border border-blue-500/30",
-    Freelance:
-        "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
-    Client:
-        "bg-amber-500/15 text-amber-400 border border-amber-500/30",
-    Remote:
-        "bg-sky-500/15 text-sky-400 border border-sky-500/30",
-};
+const [degree, cohort] = education;
+const cgpa = degree.grade?.match(/[\d.]+/)?.[0];
+const honours = degree.grade?.split("·")[1]?.trim();
 
 export function Experience() {
     return (
-        <section id="experience" className="py-24 bg-card relative overflow-hidden">
-            {/* Background gradient orbs */}
-            <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
+        <section id="experience" className="mx-auto max-w-[1240px] px-5 pt-[120px] pb-10 sm:px-10">
+            <div className="mb-16">
+                <SectionHeading eyebrow="Experience" center>
+                    Where I&apos;ve worked
+                    <br />
+                    <strong className="font-semibold">and what I learned</strong>
+                </SectionHeading>
+            </div>
 
-            <div className="container px-6 mx-auto max-w-4xl relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="text-center mb-16"
-                >
-                    <motion.div
-                        initial={{ scale: 0 }}
-                        whileInView={{ scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                        className="inline-block mb-4"
-                    >
-                        <span className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20">
-                            <Briefcase className="w-4 h-4" />
-                            Career Journey
-                        </span>
-                    </motion.div>
-                    <h2 className="text-3xl md:text-4xl font-bold font-heading mb-4">
-                        Professional{" "}
-                        <span className="gradient-text">Experience</span>
-                    </h2>
-                    <p className="text-muted-foreground text-lg">
-                        My professional journey and career highlights.
-                    </p>
-                </motion.div>
+            <div className="flex flex-wrap items-stretch gap-12">
+                <Reveal className="flex min-w-0 flex-[1_1_360px]">
+                    <div className="wall flex min-h-[520px] w-full flex-col justify-end gap-7 rounded-[18px] border border-[#3a1512] p-9">
+                        <p className="eyebrow m-0 text-[#ead9d5]">Education</p>
+                        {cgpa && (
+                            <p className="m-0 flex flex-wrap items-baseline gap-3.5">
+                                <span className="text-[96px] leading-[.9] font-light tracking-[-.05em] text-[#f7f1ee]">{cgpa}</span>
+                                <span className="font-mono text-[13px] text-[#ead9d5]">CGPA</span>
+                            </p>
+                        )}
+                        <div className="flex flex-col gap-1.5">
+                            <p className="m-0 text-lg font-medium text-[#f7f1ee]">
+                                {degree.degree.replace("Bachelor of Technology — ", "B.Tech, ")}
+                            </p>
+                            <p className="m-0 text-[15px] leading-relaxed text-[#ead9d5]">
+                                {degree.institution} · {degree.year.replace(/[A-Za-z]+ /g, "").replace(" – ", "–")}
+                                {honours && (
+                                    <>
+                                        <br />
+                                        {honours}
+                                    </>
+                                )}
+                            </p>
+                        </div>
+                        {cohort && (
+                            <p className="m-0 border-t border-[rgba(255,220,215,.22)] pt-5 text-sm leading-relaxed text-[#ead9d5]">
+                                {cohort.institution} · Full-stack + DevOps cohort ·{" "}
+                                {cohort.year.replace(/[A-Za-z]+ /g, "").replace(" – ", "–")}
+                            </p>
+                        )}
+                    </div>
+                </Reveal>
 
-                <div className="relative border-l border-border ml-4 md:ml-0 space-y-12">
-                    {experience.map((exp, index) => (
-                        <motion.div
-                            key={exp.id}
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="relative pl-8 md:pl-12"
+                <Stagger as="ol" className="m-0 flex min-w-0 flex-[1.5_1_520px] list-none flex-col p-0">
+                    {experience.map((job) => (
+                        <StaggerItem
+                            as="li"
+                            key={job.id}
+                            className="flex flex-wrap gap-x-7 gap-y-2 border-b border-[#241e1d] py-[26px]"
                         >
-                            {/* Timeline Dot */}
-                            <div className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-background" />
-
-                            <motion.div
-                                whileHover={{ y: -4, scale: 1.01 }}
-                                transition={{ type: "spring", stiffness: 300 }}
-                                className="bg-card border-2 border-border hover:border-primary/40 rounded-xl p-6 shadow-sm hover:shadow-primary/10 transition-all duration-300"
-                            >
-                                {/* Top row: role + chips + duration */}
-                                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <h3 className="text-xl font-bold font-heading text-foreground">
-                                            {exp.role}
-                                        </h3>
-                                        {exp.type && (
-                                            <span
-                                                className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                                                    typeStyles[exp.type] ??
-                                                    "bg-muted text-muted-foreground border border-border"
-                                                }`}
-                                            >
-                                                {exp.type}
-                                            </span>
-                                        )}
-                                    </div>
-                                    <span className="text-sm font-medium text-muted-foreground bg-muted px-3 py-1 rounded-full w-fit shrink-0">
-                                        {exp.duration}
+                            <span className="flex-[0_0_170px] font-mono text-[13px] leading-[1.9] text-muted-foreground">
+                                {shortDate(job.duration)}
+                            </span>
+                            <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-1.5">
+                                <p className="m-0 text-[19px] font-medium">
+                                    {job.role}{" "}
+                                    <span className="font-normal text-muted-foreground">
+                                        · {job.company.replace(/\s*\(.*\)$/, "")}
                                     </span>
-                                </div>
-
-                                <div className="text-base text-primary font-semibold mb-4">
-                                    {exp.company}
-                                </div>
-
-                                <ul className="list-disc list-outside ml-4 space-y-2 text-muted-foreground text-sm">
-                                    {exp.achievements.map((item, i) => (
-                                        <li key={i}>{item}</li>
-                                    ))}
-                                </ul>
-                            </motion.div>
-                        </motion.div>
+                                </p>
+                                <p className="m-0 text-[15px] leading-relaxed text-muted-foreground">{job.summary}</p>
+                            </div>
+                        </StaggerItem>
                     ))}
-                </div>
+                </Stagger>
             </div>
         </section>
     );
+}
+
+/** "August 2024 – Present" → "Aug 2024 – Present". */
+function shortDate(range: string) {
+    return range.replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g, (m) => m.slice(0, 3));
 }
