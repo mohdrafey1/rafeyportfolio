@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const projectUrl = `${siteUrl}/projects/${project.slug}`;
     const ogImage = project.image
         ? `${siteUrl}${project.image}`
-        : `${siteUrl}/og-image.png`;
+        : `${siteUrl}/og-image.jpg`;
 
     return {
         title: project.title,
