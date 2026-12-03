@@ -1,4 +1,4 @@
-import { Education } from "@/types";
+import { Certification, Education } from "@/types";
 
 export const education: Education[] = [
     {
@@ -6,6 +6,7 @@ export const education: Education[] = [
         degree: "Bachelor of Technology — Computer Science Engineering",
         institution: "Integral University, Lucknow",
         year: "August 2022 – July 2026",
+        grade: "CGPA 9.10 · First Division with Honours",
     },
     {
         id: "2",
@@ -13,16 +14,39 @@ export const education: Education[] = [
         institution: "100xDevs",
         year: "August 2024 – August 2025",
     },
-    // {
-    //     id: "3",
-    //     degree: "Intermediate (PCM)",
-    //     institution: "New Cambridge Sr Secondary School, Azamgarh",
-    //     year: "2019 – 2021",
-    // },
-    // {
-    //     id: "4",
-    //     degree: "High School",
-    //     institution: "Iqra Public School, Azamgarh",
-    //     year: "2007 – 2019",
-    // },
+];
+
+// Newest first.
+export const certifications: Certification[] = [
+    {
+        title: "Google Play Academy: Store Listing Certificate",
+        issuer: "Google Play",
+        date: "Aug 2026",
+    },
+    {
+        title: "Practical GitHub Project Management and Collaboration",
+        issuer: "LinkedIn Learning",
+        date: "Apr 2026",
+    },
+    {
+        title: "Runner-up, Innowave: The Pitch Deck Startup Innovation",
+        issuer: "Integral University, Lucknow",
+        date: "Feb 2026",
+        award: true,
+    },
+    {
+        title: "MongoDB Overview: Core Concepts and Architecture",
+        issuer: "MongoDB",
+        date: "Dec 2025",
+    },
+    {
+        title: "Postman API Fundamentals Student Expert",
+        issuer: "Postman",
+        date: "Oct 2024",
+    },
+    {
+        title: "Microsoft Certified: Azure Data Fundamentals",
+        issuer: "Microsoft",
+        date: "Apr 2024",
+    },
 ];

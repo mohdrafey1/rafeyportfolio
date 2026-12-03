@@ -9,6 +9,8 @@ export interface PersonSchemaProps {
     image?: string;
     sameAs?: string[]; // Social media profiles
     description?: string;
+    worksFor?: string; // Current employer
+    alumniOf?: string; // University
 }
 
 export interface ProjectSchemaProps {
@@ -36,6 +38,15 @@ export function generatePersonSchema(props: PersonSchemaProps) {
         ...(props.description && { description: props.description }),
         ...(props.sameAs &&
             props.sameAs.length > 0 && { sameAs: props.sameAs }),
+        ...(props.worksFor && {
+            worksFor: { "@type": "Organization", name: props.worksFor },
+        }),
+        ...(props.alumniOf && {
+            alumniOf: {
+                "@type": "CollegeOrUniversity",
+                name: props.alumniOf,
+            },
+        }),
     };
 }
 
@@ -51,14 +62,6 @@ export function generateWebsiteSchema(
         name,
         description,
         url,
-        potentialAction: {
-            "@type": "SearchAction",
-            target: {
-                "@type": "EntryPoint",
-                urlTemplate: `${url}/?s={search_term_string}`,
-            },
-            "query-input": "required name=search_term_string",
-        },
     };
 }
 

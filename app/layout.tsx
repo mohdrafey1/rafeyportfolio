@@ -20,7 +20,7 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 const siteUrl = "https://rafey.space";
 const siteName = "Mohd Rafey - Full Stack Developer Portfolio";
 const siteDescription =
-    "Full Stack Developer specializing in Next.js, React, Node.js, and MongoDB. Building scalable web applications with clean architecture and modern technologies.";
+    "Mohd Rafey, Software Engineer at Ethara AI and founder of StudentSenior (30K+ users). Full-stack web and mobile apps with Next.js, Node.js and React Native.";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
         title: siteName,
         description: siteDescription,
         images: [`${siteUrl}/og-image.png`],
-        creator: "@mohdrafey1",
+        creator: "@MohdRafey72",
     },
     robots: {
         index: true,
@@ -118,16 +118,19 @@ export const metadata: Metadata = {
 // Structured Data
 const personSchema = generatePersonSchema({
     name: "Mohd Rafey",
-    jobTitle: "Full Stack Developer",
+    jobTitle: "Software Engineer",
     url: siteUrl,
     email: "mohdrafey600@gmail.com",
     image: `${siteUrl}/pic.jpg`,
     description:
-        "Full Stack Software Engineer specializing in building scalable web applications with modern technologies.",
+        "Software Engineer at Ethara AI and founder of StudentSenior, building full-stack web and mobile apps.",
     sameAs: [
         "https://github.com/mohdrafey1",
         "https://www.linkedin.com/in/mohdrafey1",
+        "https://x.com/MohdRafey72",
     ],
+    worksFor: "Ethara AI",
+    alumniOf: "Integral University, Lucknow",
 });
 
 const websiteSchema = generateWebsiteSchema(siteUrl, siteName, siteDescription);

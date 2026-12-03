@@ -5,6 +5,8 @@ import { experience } from "@/data/experience";
 import { Briefcase } from "lucide-react";
 
 const typeStyles: Record<string, string> = {
+    "Full-time":
+        "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
     Founder:
         "bg-purple-500/15 text-purple-400 border border-purple-500/30",
     Internship:

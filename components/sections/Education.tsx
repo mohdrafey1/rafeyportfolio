@@ -1,8 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { education } from "@/data/education";
-import { GraduationCap, Calendar, MapPin } from "lucide-react";
+import { certifications, education } from "@/data/education";
+import {
+    Award,
+    BadgeCheck,
+    Calendar,
+    GraduationCap,
+    MapPin,
+    Trophy,
+} from "lucide-react";
 
 export function Education() {
     return (
@@ -38,7 +45,8 @@ export function Education() {
                         My <span className="gradient-text">Education</span>
                     </h2>
                     <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                        Building a strong foundation through continuous learning
+                        A strong degree, a full-stack cohort, and the certificates
+                        picked up along the way
                     </p>
                 </motion.div>
 
@@ -141,6 +149,15 @@ export function Education() {
                                                     </div>
                                                 )}
 
+                                                {edu.grade && (
+                                                    <div className="flex items-center gap-2 text-foreground mt-2">
+                                                        <Award className="w-4 h-4 text-primary" />
+                                                        <span className="text-sm font-semibold">
+                                                            {edu.grade}
+                                                        </span>
+                                                    </div>
+                                                )}
+
                                                 {/* Decorative corner accent */}
                                                 <motion.div
                                                     className="absolute top-0 right-0 w-16 h-16 rounded-bl-3xl opacity-0 group-hover:opacity-100 transition-opacity"
@@ -171,6 +188,40 @@ export function Education() {
                         })}
                     </div>
                 </div>
+
+                {/* Certifications & awards */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="mt-20"
+                >
+                    <h3 className="text-2xl font-bold font-heading mb-6 text-center">
+                        Certifications &amp; Awards
+                    </h3>
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                        {certifications.map((cert) => {
+                            const Icon = cert.award ? Trophy : BadgeCheck;
+                            return (
+                                <li
+                                    key={cert.title}
+                                    className="flex items-start gap-3 rounded-xl border border-border bg-card p-4"
+                                >
+                                    <Icon className="w-5 h-5 mt-0.5 shrink-0 text-primary" />
+                                    <div>
+                                        <p className="font-semibold text-foreground leading-snug">
+                                            {cert.title}
+                                        </p>
+                                        <p className="text-sm text-muted-foreground mt-1">
+                                            {cert.issuer} · {cert.date}
+                                        </p>
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </motion.div>
             </div>
         </section>
     );

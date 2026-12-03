@@ -6,9 +6,9 @@ export const projects: Project[] = [
         title: "StudentSenior",
         slug: "studentsenior",
         description:
-            "An education-focused content platform with 23K active users, 1M+ Google impressions, and 700K+ views in 1.5 years — plus a mobile app on the Play Store.",
+            "An education platform for college students with 30K+ users, 1.38M+ Google impressions and 821K+ views in two years, plus a mobile app on the Play Store.",
         longDescription:
-            "StudentSenior is a comprehensive education platform that has grown to 23,000+ active users and 3,000+ signups in just 1.5 years. It serves as a hub for exam-related blogs, guides, and resources, generating 1M+ Google Search impressions, 20K+ organic clicks, and 700K+ total views. Deployed on AWS/Google Cloud with a focus on SEO and scalability. Also ships a React Native (Expo) mobile app on the Play Store with 500+ downloads.",
+            "StudentSenior is an education platform for college students that has grown to 30,000+ users and 3,000+ signups in two years. It hosts 5,000+ notes and PYQs, senior–junior mentorship, a student marketplace and college-specific resources, and its SEO-driven content has earned 1.38M+ Google Search impressions, 20K+ organic clicks and 821K+ views. It runs on AWS and Google Cloud, and ships a React Native (Expo) mobile app on the Play Store with 500+ downloads.",
         techStack: [
             "Next.js",
             "React Native",
@@ -25,9 +25,10 @@ export const projects: Project[] = [
             "Redux",
         ],
         features: [
-            "23K+ active users & 3,000+ students signups in 1.5 years",
-            "1M+ Google Search impressions & 20K+ organic clicks",
-            "700K+ total views across the platform",
+            "30K+ users & 3,000+ student signups in two years",
+            "5,000+ notes & previous-year question papers (PYQs)",
+            "1.38M+ Google Search impressions & 20K+ organic clicks",
+            "821K+ total views across the platform",
             "SEO-optimized long-form exam blogs & guides",
             "Scalable backend on AWS & Google Cloud",
             "React Native (Expo) mobile app — 500+ Play Store downloads",
@@ -94,9 +95,9 @@ it's the ecosystem where I learned how to think like an engineer.`,
         title: "Puzzle Arrow",
         slug: "puzzle-arrow",
         description:
-            "A mind-bending open-source puzzle game with infinite levels, a level editor, and community sharing — built with React Native & Expo.",
+            "An open-source puzzle game with 1,500 levels, a level editor and community sharing, built with React Native & Expo. 5,000+ organic downloads on Google Play.",
         longDescription:
-            "Puzzle Arrow is a fun, addictive open-source puzzle game where players guide arrows to the right spots. It combines a built-in campaign of carefully crafted levels with an endless stream of community-created puzzles. Players can design and publish their own brain teasers using the built-in Level Editor, unlock cosmetic rewards like arrow colors, themes, and confetti, and enjoy fully offline gameplay. The app hit 4K+ downloads.",
+            "Puzzle Arrow is a fun, addictive open-source puzzle game where players guide arrows to the right spots. It combines a built-in campaign of 1,500 levels with an endless stream of community-created puzzles. Players can design and publish their own brain teasers using the built-in Level Editor, unlock cosmetic rewards like arrow colors, themes, and confetti, and enjoy fully offline gameplay. The app has passed 5,000 organic downloads on Google Play.",
         techStack: [
             "React Native",
             "Expo",
@@ -105,11 +106,11 @@ it's the ecosystem where I learned how to think like an engineer.`,
             "Firebase",
         ],
         features: [
-            "Infinite Puzzles — built-in campaign + endless community levels",
+            "1,500 built-in levels + endless community levels",
             "Level Editor — design & publish your own brain teasers",
             "Customizations — unlock arrow colors, themes, and confetti",
             "Offline Mode — play seamlessly without internet",
-            "4k+ downloads",
+            "5,000+ organic Play Store downloads",
         ],
         liveLink: "https://puzzlearrow.rafey.space",
         githubLink: "https://github.com/mohdrafey1/puzzle-arrow",
@@ -124,7 +125,7 @@ What really made this project exciting was building the Level Editor. I wanted p
 
 I also built an offline-first architecture so the game works without internet, which was crucial for a casual game that people play during commutes or dead zones.
 
-The response was unexpected. 4K+ downloads after publishing to the Play Store. Seeing people actually playing levels they discovered from other players was genuinely exciting.
+The response was unexpected. 5,000+ organic downloads after publishing to the Play Store. Seeing people actually playing levels they discovered from other players was genuinely exciting.
 
 It reminded me why I got into building things in the first place — not for metrics, but for the moment someone says "okay one more level."`,
     },
@@ -155,7 +156,9 @@ It reminded me why I got into building things in the first place — not for met
             "Goals, weekly Discord/Telegram reports, timesheets and invoices",
             "One-click Deploy to Cloudflare and automatic updates for every copy",
         ],
-        liveLink: "https://waqt.rafey.space/profile/",
+        // Waqt's own site is a private dashboard, so link to the page on this
+        // site that shows live stats from it.
+        liveLink: "https://rafey.space/coding-activity",
         githubLink: "https://github.com/mohdrafey1/Waqt",
         image: "/projectimages/waqt.png",
         featured: true,
@@ -171,6 +174,47 @@ The hardest part was the limits. The free plan gives a Worker only a few millise
 Then I added what I was missing myself: how much of my code AI writes, which models I use, whether I'm an early bird or a night owl, goals with a weekly report on Telegram, and timesheets for client work.
 
 Waqt is open source. Anyone can deploy their own copy with one click, and the stats on this site come from mine.`,
+    },
+
+    {
+        id: "12",
+        title: "Passcard Store",
+        slug: "passcard-store",
+        description:
+            "A fully offline, open-source password and card vault for Android: AES-256-GCM encryption, Argon2id key derivation and fingerprint unlock. No cloud, no account, no tracking.",
+        longDescription:
+            "Passcard Store keeps passwords and payment cards encrypted on the phone and nowhere else. A random 256-bit data key encrypts the vault, and that key is wrapped with a key derived from the user's PIN or passphrase using Argon2id, so the PIN is never stored, not even as a hash. Every entry is sealed with AES-256-GCM and bound to its row, fingerprint unlock uses a key held in the Android Keystore, and wrong attempts trigger an escalating lockout that survives restarts. It also imports from Google Password Manager, Bitwarden, 1Password and other managers, and makes encrypted backups. It is on Google Play and open source under the MIT License.",
+        techStack: [
+            "React Native",
+            "Expo",
+            "TypeScript",
+            "Kotlin",
+            "SQLite",
+            "Zustand",
+            "Android Keystore",
+        ],
+        features: [
+            "Argon2id key slot: the PIN is never stored, not even as a hash",
+            "AES-256-GCM encryption for every login and card",
+            "Fingerprint unlock through the Android Keystore",
+            "Escalating lockout and optional wipe after 10 wrong tries",
+            "Sensitive clipboard (custom Kotlin module) that clears itself",
+            "Screenshot blocking and auto-lock",
+            "Import from Google Password Manager, Bitwarden, 1Password, KeePass and more",
+            "Encrypted .pcbackup backups, separate from the PIN",
+        ],
+        liveLink: "https://passcard.rafey.space",
+        githubLink: "https://github.com/mohdrafey1/passcard-store",
+        image: "/projectimages/passcard.png",
+        featured: true,
+        projectType: "Personal",
+        storybehindproject: `Most password managers keep your vault on someone else's server. I wanted one that never leaves the phone: no account, no sync, no tracking.
+
+The interesting part was making "offline" actually mean "safe". If the phone is lost, the vault has to hold up on its own. So the PIN never gets stored anywhere. Instead, a random data key encrypts everything, and that key is locked with a key derived from the PIN using Argon2id. Fingerprint unlock uses a separate copy of the data key that only the Android Keystore can open after a strong biometric check, and enrolling a new fingerprint invalidates it.
+
+Then came all the small leaks most apps ignore. Copied passwords show up in Android's clipboard preview, so I wrote a small native Kotlin module that marks them as sensitive and clears the clipboard afterwards. Screenshots and the recent-apps preview are blocked. Wrong PINs lock the app for longer each time, and that lockout survives a restart.
+
+Passcard Store is on Google Play and fully open source, so anyone can check that it does what it says.`,
     },
 
     {
@@ -276,8 +320,8 @@ Roomio is the kind of app I wished existed before I built it. That's usually the
         techStack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
         features: [
             "Create debates with categories & subcategories",
-            "Integrated ai for faster debate generation",
-            "Debate and pending by Ai reducing admin work 90%",
+            "AI-assisted debate generation",
+            "AI review approves or holds new debates, cutting admin work by ~90%",
             "Multiple options per debate (users can add options)",
             "Anonymous voting with IP-based anti-abuse system",
             "Browser fingerprinting & Client-side vote memory",
@@ -358,20 +402,167 @@ Turning endless arguments into clear outcomes.`,
         description:
             "A centralized, SEO-optimized blog for the StudentSenior ecosystem.",
         longDescription:
-            "A dedicated blogging platform for StudentSenior, built with Next.js to maximize SEO performance. It features AI-driven content summaries and a custom admin dashboard for content management, driving hundreds of views from organic search.",
+            "A dedicated blogging platform for StudentSenior, built with Next.js to maximize SEO performance. It features AI-generated post summaries and a custom, AI-assisted admin dashboard for writing and managing content.",
         techStack: ["Next.js", "AI Integration", "SEO", "Tailwind CSS"],
         features: [
-            "Fully SEO optimized architecture",
-            "Auto-summary of blogs using AI",
-            "Integrated Admin Dashboard",
-            "High organic search traffic performance",
-            "Ai Based Admin dashboard",
+            "SEO-first architecture: server-rendered pages, metadata and sitemaps",
+            "AI-generated summaries for every post",
+            "AI-assisted admin dashboard for writing and managing content",
         ],
         liveLink: "https://blog.studentsenior.com/",
         githubLink: "https://github.com/mohdrafey1/studentsenior-blog",
         image: "/projectimages/blog.png",
         featured: false,
         projectType: "Personal",
+    },
+
+    {
+        id: "13",
+        title: "System Design: The Complete Guide",
+        slug: "system-design-guide",
+        description:
+            "An open-source system design book written from first principles: 62 of 118 planned chapters so far, each one opening with a real production failure.",
+        longDescription:
+            "A full-length system design book for engineers who can build a service but were never taught how to design one. It is not a summary or an interview cheat sheet: every chapter opens with a real production failure, explains why the failure was structural rather than accidental, and builds the concept from there. It runs from requirements, latency and availability through caching, replication, sharding and consistent hashing to messaging, sagas and circuit breakers.",
+        techStack: ["System Design", "Distributed Systems", "Java", "Markdown"],
+        features: [
+            "62 chapters written of 118 planned",
+            "Every chapter starts from a real production failure",
+            "Covers scaling, caching, databases, messaging and resilience",
+            "Terms defined once in Chapter 1 and reused consistently",
+            "Free and open source on GitHub",
+        ],
+        githubLink: "https://github.com/mohdrafey1/system_design_full_guide",
+        image: "/projectimages/systemdesign.png",
+        featured: false,
+        projectType: "Personal",
+    },
+
+    {
+        id: "14",
+        title: "Java OOPs + DSA",
+        slug: "java-dsa",
+        description:
+            "A free, beginner-to-advanced Java and DSA course on GitHub: 20 chapters of notes and 321 practice questions, each with a hint, a linked concept and a full solution.",
+        longDescription:
+            "A complete Java and data structures course organised as a simple loop: read the notes for a chapter, solve its question paper, and when stuck, follow the link from the question back to the exact section of the notes it tests. It covers Java fundamentals, object-oriented programming, collections and generics, then DSA from recursion and complexity to trees, heaps, hashing and graphs.",
+        techStack: ["Java", "Data Structures", "Algorithms", "OOP"],
+        features: [
+            "20 chapters · 321 practice questions",
+            "Every question has a hint, a related concept link and a solution",
+            "Java fundamentals, OOP, collections, exceptions and generics",
+            "DSA from recursion to graphs",
+        ],
+        githubLink: "https://github.com/mohdrafey1/Java-DSA",
+        image: "/projectimages/javadsa.png",
+        featured: false,
+        projectType: "Personal",
+    },
+
+    // Client projects: link the live site only. No repo links, client names
+    // or other client details.
+    {
+        id: "15",
+        title: "Urban Arena",
+        slug: "urban-arena",
+        description:
+            "A turf booking and sports competition platform: players find and book cricket, football, badminton and pickleball venues, pay online, and join teams and tournaments.",
+        longDescription:
+            "Urban Arena brings different sports venues under one name. Players browse turfs by sport, area and date, pick a slot, see the full price, pay online and get a booking reference. Beyond bookings, they can find players, join teams and follow tournaments with live scores and leaderboards. Venue owners run their turfs from a separate partner portal, and the platform team works from an admin panel. It is five apps in one codebase: the player website, an Android app, the partner portal, the admin panel, and an API with a background job worker.",
+        techStack: [
+            "Next.js",
+            "Expo",
+            "React",
+            "TypeScript",
+            "Express",
+            "MongoDB",
+            "Redis",
+            "BullMQ",
+            "TanStack Query",
+            "Tailwind CSS",
+        ],
+        features: [
+            "Turf booking: filter by sport, area and date, pick a slot, pay online",
+            "Teams, player search, tournaments, live scores and leaderboards",
+            "Partner portal for turf owners to manage their venues",
+            "Admin and super-admin panel",
+            "Android app (Expo) alongside the website",
+            "Background worker (BullMQ + Redis) for notifications and scheduled jobs",
+        ],
+        liveLink: "https://urbanarena.in",
+        image: "/projectimages/urbanarena.png",
+        featured: true,
+        projectType: "Client",
+    },
+
+    {
+        id: "16",
+        title: "ChitraRealm",
+        slug: "chitrarealm",
+        description:
+            "An AI storytelling app for kids aged 4–12: the child picks the characters and the plot, and the app writes, illustrates and narrates the story. On the web, Google Play and the App Store.",
+        longDescription:
+            "ChitraRealm turns children into authors. Each story is generated from the child's profile (name, age, reading level and interests), then illustrated and read aloud with the current sentence highlighted. Children can also turn a drawing into a story, follow a daily series that keeps continuity between episodes, make comics, and tap any word for its meaning. Stories come in ten Indian and English languages, with no ads and no open chat. Behind it, a FastAPI backend runs LangGraph multi-agent workflows on Gemini for writing and image models for illustration, serving a React web app and an Expo mobile app.",
+        techStack: [
+            "Python",
+            "FastAPI",
+            "LangGraph",
+            "Gemini",
+            "React",
+            "React Native",
+            "Expo",
+            "Firestore",
+            "Google Cloud Run",
+        ],
+        features: [
+            "Personalised stories from the child's name, age, reading level and interests",
+            "LangGraph multi-agent pipeline for writing, illustration and series continuity",
+            "Read-aloud narration with the current sentence highlighted",
+            "Drawing-to-story, daily series episodes and comic mode",
+            "Ten Indian and English languages",
+            "Web app plus Android and iOS apps",
+        ],
+        liveLink: "https://www.chitrarealm.in",
+        image: "/projectimages/chitrarealm.png",
+        featured: true,
+        projectType: "Client",
+    },
+
+    {
+        id: "17",
+        title: "Imo Recharge",
+        slug: "imo-recharge",
+        description:
+            "A mobile-first store for buying imo diamonds: customers enter their imo Profile ID, pick a pack and pay by UPI, and every paid order alerts staff on Telegram.",
+        longDescription:
+            "A mobile-first storefront for selling imo diamonds. Customers enter their imo Profile ID, pick a pack, apply a coupon and pay by UPI with no account needed. Each paid order is posted to a Telegram group with buttons to mark it delivered, and customers can track their order by its ID. An admin panel controls orders, packs, coupons, sales and site settings. The React front end and the Express API run together as a single Cloudflare Worker on one domain, backed by MongoDB Atlas, with payment-gateway webhooks and a scheduled job that re-checks pending payments.",
+        techStack: [
+            "React",
+            "Vite",
+            "Tailwind CSS",
+            "Express",
+            "Mongoose",
+            "Zod",
+            "Cloudflare Workers",
+            "MongoDB Atlas",
+            "Telegram Bot API",
+            "Vitest",
+        ],
+        features: [
+            "Guest checkout: imo ID → pack → UPI payment, no account needed",
+            "Payment-gateway webhooks plus a scheduled re-check of pending payments",
+            "Telegram order alerts with inline buttons to mark orders delivered",
+            "Order tracking by order ID or imo Profile ID",
+            "Admin panel: orders, packs, coupons, sales, settings and CSV export",
+            "Site and API served from one Cloudflare Worker",
+        ],
+        liveLink: "https://imo.recharges.workers.dev/",
+        // The live site shows the client's name, photo and phone number, so
+        // the detail page shows the cover image instead of embedding it.
+        embedLive: false,
+        image: "/projectimages/imorecharge.png",
+        featured: false,
+        projectType: "Client",
     },
 
     {

@@ -104,7 +104,7 @@ export function Navbar() {
                     <ThemeToggle />
                     <Button variant="ghost" size="sm" asChild>
                         <Link
-                            href="https://drive.google.com/file/d/1ctgIp9_HTFETdnmvmPnWWllZ0pxC7cnY/view?usp=sharing"
+                            href="https://drive.google.com/drive/folders/1v20Mp1R73YF41RfofRX_9l0JdTVpDdx5"
                             target="_blank"
                             className="border border-primary"
                         >
@@ -169,7 +169,7 @@ export function Navbar() {
                                         asChild
                                     >
                                         <Link
-                                            href="https://drive.google.com/file/d/1ctgIp9_HTFETdnmvmPnWWllZ0pxC7cnY/view?usp=sharing"
+                                            href="https://drive.google.com/drive/folders/1v20Mp1R73YF41RfofRX_9l0JdTVpDdx5"
                                             target="_blank"
                                         >
                                             Resume

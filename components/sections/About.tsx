@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
-import { User, Target, Rocket } from "lucide-react";
+import { User, Smartphone, Rocket } from "lucide-react";
 
 function Counter({ end, duration = 2 }: { end: number; duration?: number }) {
     const [count, setCount] = useState(0);
@@ -68,16 +68,23 @@ export function About() {
                         </h2>
                         <div className="space-y-4 text-muted-foreground text-base md:text-lg">
                             <p>
-                                I'm a <strong className="text-foreground">Computer Science Engineering graduate</strong> and Full Stack Software Engineer who builds scalable,
-                                production-ready products from scratch. I focus
-                                on clean architecture, automation, performance,
-                                and developer experience.
+                                I'm a{" "}
+                                <strong className="text-foreground">
+                                    Software Engineer at Ethara AI
+                                </strong>{" "}
+                                and a Computer Science Engineering graduate
+                                (CGPA 9.10). At work I evaluate software
+                                projects, write quality rubrics and build the
+                                Docker environments and test automation behind
+                                them.
                             </p>
                             <p>
-                                I've independently developed and scaled
-                                platforms used by thousands of users, handling
-                                everything from system design and backend
-                                architecture to frontend performance and SEO.
+                                Outside work I build and ship my own products.
+                                I founded StudentSenior and grew it to 30K+
+                                users, and my apps on Google Play have 7K+
+                                downloads between them. I handle everything
+                                from system design and backend architecture to
+                                mobile builds, frontend performance and SEO.
                             </p>
                             <p>
                                 I believe good products are built with{" "}
@@ -92,22 +99,22 @@ export function About() {
                         <div className="mt-8 grid grid-cols-3 gap-6">
                             {[
                                 {
-                                    icon: Target,
-                                    value: 5,
-                                    suffix: "M+",
-                                    label: "Lines Code Written",
-                                },
-                                {
                                     icon: User,
-                                    value: 25,
-                                    suffix: "k+",
+                                    value: 30,
+                                    suffix: "K+",
                                     label: "Users Served",
                                 },
                                 {
+                                    icon: Smartphone,
+                                    value: 7,
+                                    suffix: "K+",
+                                    label: "Play Store Downloads",
+                                },
+                                {
                                     icon: Rocket,
-                                    value: 10,
+                                    value: 15,
                                     suffix: "+",
-                                    label: "Projects Delivered",
+                                    label: "Projects Shipped",
                                 },
                             ].map((stat, index) => (
                                 <motion.div

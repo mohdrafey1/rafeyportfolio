@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
     ArrowLeft,
@@ -92,16 +93,27 @@ export default function ProjectPageClient({ project }: ProjectPageClientProps) {
                             </div>
                         </div>
 
-                        {/* Content Area - Iframe */}
-                        <div className="w-full h-[500px] md:h-auto md:aspect-[16/10] relative bg-background">
-                            <iframe
-                                src={project.liveLink}
-                                className="w-full h-full border-0"
-                                title={`${project.title} Preview`}
-                                loading="lazy"
-                                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                            />
-                        </div>
+                        {/* Content Area - live iframe, or the project image when embedding is off */}
+                        {project.embedLive === false && project.image ? (
+                            <div className="w-full aspect-[1920/870] relative bg-background">
+                                <Image
+                                    src={project.image}
+                                    alt={`${project.title} preview`}
+                                    fill
+                                    className="object-cover"
+                                />
+                            </div>
+                        ) : (
+                            <div className="w-full h-[500px] md:h-auto md:aspect-[16/10] relative bg-background">
+                                <iframe
+                                    src={project.liveLink}
+                                    className="w-full h-full border-0"
+                                    title={`${project.title} Preview`}
+                                    loading="lazy"
+                                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                                />
+                            </div>
+                        )}
                     </motion.div>
                 )}
 

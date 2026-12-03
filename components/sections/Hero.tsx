@@ -75,10 +75,10 @@ export function Hero() {
                             I build{" "}
                             <Typewriter
                                 texts={[
-                                    "scalable products.",
-                                    "stunning interfaces.",
-                                    "powerful backends.",
-                                    "amazing experiences.",
+                                    "student platforms.",
+                                    "Play Store apps.",
+                                    "open-source tools.",
+                                    "offline-first apps.",
                                 ]}
                                 className="gradient-text"
                             />
@@ -90,10 +90,10 @@ export function Hero() {
                             transition={{ duration: 0.5, delay: 0.3 }}
                             className="text-base md:text-lg text-muted-foreground mb-8 max-w-2xl mx-auto lg:mx-0"
                         >
-                            A Full Stack Software Engineer bridging the gap
-                            between bold ideas and production-ready
-                            applications. Specializing in the MERN stack and
-                            Next.js.
+                            Software Engineer at Ethara AI and founder of
+                            StudentSenior. I build full-stack web and mobile
+                            products with Next.js, Node.js and React Native,
+                            and ship them to real users.
                         </motion.p>
 
                         <motion.div
