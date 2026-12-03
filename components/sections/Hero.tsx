@@ -1,211 +1,99 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { ArrowRight, Mail, Sparkles } from "lucide-react";
-import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
-import { Typewriter } from "@/components/ui/Typewriter";
 import Image from "next/image";
+import Link from "next/link";
+import { resumeUrl } from "@/data/socials";
+import { stats } from "@/data/home";
+import { projects } from "@/data/projects";
+
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export function Hero() {
-    const sectionRef = useRef<HTMLElement>(null);
-    const isInView = useInView(sectionRef);
-
     return (
-        <section
-            ref={sectionRef}
-            className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background"
-        >
-            {/* Animated Background */}
-            <AnimatedBackground isActive={isInView} />
+        <div className="wall relative overflow-hidden">
+            {/* Dark from the left on wide screens, from the top on narrow ones, so text never sits on red. */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(180deg,#0e0c0c_0%,rgba(14,12,12,.9)_45%,rgba(14,12,12,.55)_65%,rgba(14,12,12,.15)_100%)] lg:bg-[linear-gradient(90deg,#0e0c0c_0%,rgba(14,12,12,.88)_34%,rgba(14,12,12,.2)_62%,rgba(14,12,12,0)_80%)]"
+            />
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[120px] bg-gradient-to-b from-background to-transparent" />
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
 
-            {/* Radial gradient overlay */}
-            <div className="absolute inset-0 w-full h-full bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-primary/20 via-background to-background opacity-50 z-0" />
-
-            <div className="container relative z-10 px-6 mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
-                    {/* Left: Text Content */}
-                    <div className="text-center lg:text-left">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
-                        >
-                            <div className="inline-flex mt-4 lg:mt-0 items-center gap-2 px-4 py-2 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm mb-6">
-                                <Sparkles className="w-4 h-4" />
-                                Available for Freelance Projects
-                            </div>
-                        </motion.div>
-
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.1 }}
-                            className="text-4xl md:text-6xl lg:text-7xl font-bold font-heading tracking-tight text-foreground leading-tight mb-6"
-                        >
-                            Hi, I'm{" "}
-                            <span className="relative inline-block">
-                                <span className="gradient-text">
-                                    Mohd Rafey
-                                </span>
-                                <motion.div
-                                    className="absolute -inset-1 bg-linear-to-r from-primary to-purple-500 rounded-lg blur opacity-20"
-                                    animate={
-                                        isInView
-                                            ? { opacity: [0.2, 0.4, 0.2] }
-                                            : { opacity: 0.2 }
-                                    }
-                                    transition={
-                                        isInView
-                                            ? { duration: 3, repeat: Infinity, ease: "easeInOut" }
-                                            : {}
-                                    }
-                                />
-                            </span>
-                        </motion.h1>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                            className="text-2xl md:text-3xl lg:text-4xl font-bold font-heading text-foreground mb-6"
-                        >
-                            I build{" "}
-                            <Typewriter
-                                texts={[
-                                    "student platforms.",
-                                    "Play Store apps.",
-                                    "open-source tools.",
-                                    "offline-first apps.",
-                                ]}
-                                className="gradient-text"
-                            />
-                        </motion.div>
-
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.3 }}
-                            className="text-base md:text-lg text-muted-foreground mb-8 max-w-2xl mx-auto lg:mx-0"
-                        >
-                            Software Engineer at Ethara AI and founder of
-                            StudentSenior. I build full-stack web and mobile
-                            products with Next.js, Node.js and React Native,
-                            and ship them to real users.
-                        </motion.p>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.4 }}
-                            className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4"
-                        >
-                            <Button
-                                size="lg"
-                                className="group relative overflow-hidden shadow-lg shadow-primary/25 hover:shadow-primary/50 transition-all duration-300"
-                                asChild
-                            >
-                                <Link href="#projects">
-                                    <span className="relative z-10 flex items-center">
-                                        View Work
-                                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                                    </span>
-                                    <motion.div
-                                        className="absolute inset-0 bg-linear-to-r from-primary to-purple-500"
-                                        initial={{ x: "-100%" }}
-                                        whileHover={{ x: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                    />
-                                </Link>
-                            </Button>
-                            <Button
-                                size="lg"
-                                variant="outline"
-                                className="group border-2 hover:border-primary transition-all duration-300"
-                                asChild
-                            >
-                                <Link href="#contact">
-                                    Contact Me
-                                    <Mail className="ml-2 h-4 w-4 group-hover:scale-110 transition-transform" />
-                                </Link>
-                            </Button>
-                        </motion.div>
-                    </div>
-
-                    {/* Right: Animated Profile/Visual */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                        className="relative flex justify-center lg:justify-end"
+            <section
+                id="top"
+                className="relative z-[1] mx-auto flex max-w-[1240px] flex-wrap items-center gap-14 px-5 pt-12 pb-[88px] sm:px-10 sm:pt-14"
+            >
+                <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
+                    <p className="eyebrow rise flex items-center gap-2.5" style={d(0)}>
+                        <span className="size-2 rounded-full bg-primary" />
+                        Software Engineer · Ethara AI
+                    </p>
+                    <h1
+                        className="rise rise-lcp max-w-[14ch] text-[clamp(40px,4.6vw,66px)] leading-[1.04] font-light tracking-[-.035em]"
+                        style={d(80)}
                     >
-                        <div className="relative">
-                            {/* Rotating gradient ring */}
-                            <motion.div
-                                className="absolute inset-0 rounded-full"
-                                style={{
-                                    background:
-                                        "conic-gradient(from 0deg, #3b82f6, #8b5cf6, #ec4899, #3b82f6)",
-                                    padding: "4px",
-                                }}
-                                animate={{ rotate: isInView ? 360 : 0 }}
-                                transition={
-                                    isInView
-                                        ? { duration: 8, repeat: Infinity, ease: "linear" }
-                                        : { duration: 0.5 }
-                                }
+                        Shipping <strong className="font-semibold">full-stack</strong> products to{" "}
+                        <strong className="font-semibold">real users</strong>, on the web and{" "}
+                        <strong className="font-semibold">Play Store</strong>.
+                    </h1>
+                    <p className="rise max-w-[48ch] text-lg leading-relaxed text-muted-foreground" style={d(160)}>
+                        I&apos;m Mohd Rafey. I founded StudentSenior and grew it to {stats.users} users, ship React
+                        Native apps with {stats.downloads} downloads, and build open-source tools like Waqt.
+                    </p>
+                    <div className="rise flex flex-wrap items-center gap-3" style={d(240)}>
+                        <Link href="#contact" className="btn btn-primary">
+                            Let&apos;s talk
+                        </Link>
+                        <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="group btn btn-ghost">
+                            Download résumé
+                            <svg
+                                className="transition-transform duration-300 group-hover:translate-y-0.5"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
                             >
-                                <div className="w-full h-full rounded-full bg-background" />
-                            </motion.div>
-
-                            {/* Profile image */}
-                            <motion.div
-                                className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-background z-10"
-                                whileHover={{ scale: 1.05 }}
-                                transition={{ type: "spring", stiffness: 300 }}
-                            >
-                                <Image
-                                    src="/pic.jpg"
-                                    alt="Mohd Rafey"
-                                    fill
-                                    className="object-cover"
-                                    priority
-                                />
-                            </motion.div>
-
-                            {/* Floating particles */}
-                            <motion.div
-                                className="absolute top-10 -right-10 w-20 h-20 bg-primary/20 rounded-full blur-xl"
-                                animate={
-                                    isInView
-                                        ? { y: [0, -20, 0], x: [0, 10, 0] }
-                                        : { y: 0, x: 0 }
-                                }
-                                transition={
-                                    isInView
-                                        ? { duration: 4, repeat: Infinity, ease: "easeInOut" }
-                                        : { duration: 0.3 }
-                                }
-                            />
-                            <motion.div
-                                className="absolute bottom-10 -left-10 w-16 h-16 bg-purple-500/20 rounded-full blur-xl"
-                                animate={
-                                    isInView
-                                        ? { y: [0, 20, 0], x: [0, -10, 0] }
-                                        : { y: 0, x: 0 }
-                                }
-                                transition={
-                                    isInView
-                                        ? { duration: 5, repeat: Infinity, ease: "easeInOut" }
-                                        : { duration: 0.3 }
-                                }
-                            />
-                        </div>
-                    </motion.div>
+                                <path d="M12 4v12M6 10l6 6 6-6M5 20h14" />
+                            </svg>
+                        </a>
+                    </div>
+                    <dl className="rise flex flex-wrap gap-9 border-t border-line pt-7" style={d(320)}>
+                        <Stat value={stats.users} label="StudentSenior users" />
+                        <Stat value={stats.downloads} label="Play Store downloads" />
+                        <Stat value={String(projects.length)} label="projects shipped" />
+                    </dl>
                 </div>
-            </div>
-        </section>
+
+                <div className="relative h-[620px] min-w-[300px] flex-[0_1_480px] overflow-hidden rounded-3xl border border-white/[.14] bg-[#1a1515] shadow-[0_30px_80px_rgba(0,0,0,.5)] max-sm:h-[520px]">
+                    <div className="settle absolute inset-0">
+                        <Image
+                            src="/rafey-graduation.jpg"
+                            alt="Mohd Rafey throwing his graduation cap in the air"
+                            fill
+                            preload
+                            sizes="(max-width: 640px) 92vw, 480px"
+                            className="origin-[25%_30%] scale-[1.33] object-cover"
+                        />
+                    </div>
+                    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[140px] bg-gradient-to-b from-transparent to-[rgba(20,8,8,.75)]" />
+                    <p className="absolute bottom-[22px] left-6 m-0 flex items-center gap-2.5 font-mono text-xs text-foreground">
+                        <span className="size-2 rounded-full bg-primary" />
+                        Class of 2026 · open to freelance
+                    </p>
+                </div>
+            </section>
+        </div>
+    );
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+    return (
+        <div className="flex flex-col-reverse gap-1">
+            <dt className="font-mono text-xs text-muted-foreground">{label}</dt>
+            <dd className="m-0 text-[30px] font-light tracking-[-.03em]">{value}</dd>
+        </div>
     );
 }

@@ -557,9 +557,6 @@ Turning endless arguments into clear outcomes.`,
             "Site and API served from one Cloudflare Worker",
         ],
         liveLink: "https://imo.recharges.workers.dev/",
-        // The live site shows the client's name, photo and phone number, so
-        // the detail page shows the cover image instead of embedding it.
-        embedLive: false,
         image: "/projectimages/imorecharge.png",
         featured: false,
         projectType: "Client",

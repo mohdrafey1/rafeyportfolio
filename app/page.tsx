@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
-import { About } from "@/components/sections/About";
-import { Skills } from "@/components/sections/Skills";
+import { StackStrip } from "@/components/sections/StackStrip";
+import { Work } from "@/components/sections/Work";
+import { WhyMe } from "@/components/sections/WhyMe";
 import { Experience } from "@/components/sections/Experience";
-import { Projects } from "@/components/sections/Projects";
-import { Education } from "@/components/sections/Education";
+import { OpenSource } from "@/components/sections/OpenSource";
+import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
 
 export const metadata: Metadata = {
@@ -15,14 +16,15 @@ export const metadata: Metadata = {
 
 export default function Home() {
     return (
-        <div className="flex flex-col min-h-screen">
+        <>
             <Hero />
-            <About />
-            <Skills />
+            <StackStrip />
+            <Work />
+            <WhyMe />
             <Experience />
-            <Projects />
-            <Education />
+            <OpenSource />
+            <Certifications />
             <Contact />
-        </div>
+        </>
     );
 }

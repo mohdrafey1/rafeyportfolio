@@ -6,6 +6,8 @@ export const experience: Experience[] = [
         id: "5",
         role: "Software Engineer",
         company: "Ethara AI",
+        summary:
+            "Evaluation rubrics, Docker test environments, test automation and code review for web and mobile projects.",
         duration: "May 2026 – Present",
         type: "Full-time",
         achievements: [
@@ -20,6 +22,8 @@ export const experience: Experience[] = [
         id: "1",
         role: "Founder & Full-Stack Engineer",
         company: "Student Senior",
+        summary:
+            "Built and scaled the platform to 30K+ users. Migrated React to Next.js and JavaScript to TypeScript; runs on AWS and Google Cloud.",
         duration: "August 2024 – Present",
         type: "Founder",
         achievements: [
@@ -34,6 +38,8 @@ export const experience: Experience[] = [
         id: "4",
         role: "Technical Support",
         company: "Grey Bull Technology",
+        summary:
+            "Handled 50+ customer calls a day on live production systems, working US business hours.",
         duration: "July 2025 – August 2025",
         type: "Internship",
         achievements: [
@@ -46,6 +52,8 @@ export const experience: Experience[] = [
         id: "2",
         role: "SDE Intern",
         company: "Reactify Labs (formerly StackByte Tech)",
+        summary:
+            "Shipped MERN features and responsive React + Tailwind interfaces to production.",
         duration: "March 2025 – June 2025",
         type: "Internship",
         achievements: [
@@ -58,6 +66,8 @@ export const experience: Experience[] = [
         id: "3",
         role: "Full Stack Intern",
         company: "Vegingo",
+        summary:
+            "Redesigned the dashboard, added frontend validation and integrated the PhonePe payment gateway.",
         duration: "June 2024 – September 2024",
         type: "Internship",
         achievements: [

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
 import { generateProjectSchema, createJsonLd } from "@/lib/structured-data";
-import ProjectPageClient from "./ProjectPageClient";
+import { notFound } from "next/navigation";
+import { ProjectView } from "./ProjectView";
 
 interface Props {
     params: Promise<{
@@ -9,7 +10,9 @@ interface Props {
     }>;
 }
 
-// Generate static params for all projects
+// Every project page is built ahead of time; any other slug is a 404.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
     return projects.map((project) => ({
         slug: project.slug,
@@ -64,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title: `${project.title} - Rafey Portfolio`,
             description: project.longDescription || project.description,
             images: [ogImage],
-            creator: "@mohdrafey1",
+            creator: "@MohdRafey72",
         },
         alternates: {
             canonical: projectUrl,
@@ -77,7 +80,7 @@ export default async function ProjectPage({ params }: Props) {
     const project = projects.find((p) => p.slug === slug);
 
     if (!project) {
-        return null; // Will trigger 404
+        notFound();
     }
 
     const siteUrl = "https://rafey.space";
@@ -99,7 +102,7 @@ export default async function ProjectPage({ params }: Props) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={createJsonLd(projectSchema)}
             />
-            <ProjectPageClient project={project} />
+            <ProjectView project={project} />
         </>
     );
 }

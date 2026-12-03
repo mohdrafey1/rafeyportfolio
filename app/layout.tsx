@@ -1,21 +1,23 @@
-import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
-import Script from "next/script";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/layout/Navbar";
+import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { MainWrapper } from "@/components/layout/MainWrapper";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { BackToTop } from "@/components/ui/BackToTop";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { IntroLoader, introScript } from "@/components/layout/IntroLoader";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import {
     generatePersonSchema,
     generateWebsiteSchema,
     createJsonLd,
 } from "@/lib/structured-data";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+
+export const viewport: Viewport = {
+    themeColor: "#0e0c0c",
+    colorScheme: "dark",
+};
 
 const siteUrl = "https://rafey.space";
 const siteName = "Mohd Rafey - Full Stack Developer Portfolio";
@@ -141,29 +143,32 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="scroll-smooth">
+        // The intro script adds a class to <html> before React hydrates.
+        <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
             <head>
-                <Script
-                    id="person-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={createJsonLd(personSchema)}
-                />
-                <Script
-                    id="website-schema"
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={createJsonLd(websiteSchema)}
-                />
+                <script dangerouslySetInnerHTML={{ __html: introScript }} />
+                {/* Without JS, scroll reveals never run: show everything. */}
+                <noscript>
+                    <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+                </noscript>
+                <script type="application/ld+json" dangerouslySetInnerHTML={createJsonLd(personSchema)} />
+                <script type="application/ld+json" dangerouslySetInnerHTML={createJsonLd(websiteSchema)} />
             </head>
-            <body
-                className={`${inter.variable} ${outfit.variable} antialiased bg-background text-foreground`}
-            >
-                <ThemeProvider>
-                    <ScrollProgress />
-                    <Navbar />
-                    <MainWrapper>{children}</MainWrapper>
+            <body className="bg-background font-sans text-foreground antialiased">
+                <a
+                    href="#main"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-ink"
+                >
+                    Skip to content
+                </a>
+                <IntroLoader />
+                <MotionProvider>
+                    <Header />
+                    <main id="main" className="min-h-[60vh]">
+                        {children}
+                    </main>
                     <Footer />
-                    <BackToTop />
-                </ThemeProvider>
+                </MotionProvider>
             </body>
         </html>
     );
