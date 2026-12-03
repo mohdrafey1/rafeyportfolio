@@ -71,11 +71,11 @@ export const metadata: Metadata = {
         description: siteDescription,
         images: [
             {
-                url: `${siteUrl}/og-image.png`,
+                url: `${siteUrl}/og-image.jpg`,
                 width: 1200,
                 height: 630,
-                alt: "Mohd Rafey - Full Stack Developer Portfolio",
-                type: "image/png",
+                alt: "Mohd Rafey, Software Engineer at Ethara AI and founder of StudentSenior",
+                type: "image/jpeg",
             },
         ],
     },
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: siteName,
         description: siteDescription,
-        images: [`${siteUrl}/og-image.png`],
+        images: [`${siteUrl}/og-image.jpg`],
         creator: "@MohdRafey72",
     },
     robots: {
